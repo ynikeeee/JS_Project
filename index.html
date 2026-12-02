@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактор открыток</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Редактор открыток</h1>
+    <button id="save-card" class="primary" type="button">Сохранить проект</button>
+  </header>
+
+  <main>
+    <div class="editor">
+      <aside class="panel" aria-labelledby="tools-heading">
+        <h2 id="tools-heading">Оформление</h2>
+
+        <label for="format">Формат</label>
+        <select id="format">
+          <option value="landscape">Прямоугольный</option>
+          <option value="square">Квадратный</option>
+        </select>
+
+        <fieldset>
+          <legend>Фон</legend>
+          <div class="backgrounds">
+            <label><input type="radio" name="background" value="paper" checked>Бумага</label>
+            <label><input type="radio" name="background" value="blush">Розовый</label>
+            <label><input type="radio" name="background" value="mint">Голубой</label>
+            <label><input type="radio" name="background" value="night">Тёмный</label>
+          </div>
+        </fieldset>
+
+        <button id="add-text" type="button">Добавить текст</button>
+
+        <fieldset>
+          <legend>Украшения</legend>
+          <div id="decorations" class="decorations"></div>
+        </fieldset>
+      </aside>
+
+      <section class="panel" aria-labelledby="workspace-heading">
+        <div class="workspace-header">
+          <h2 id="workspace-heading">Рабочая область</h2>
+          <p id="project-name">Новая открытка</p>
+        </div>
+
+        <div class="board">
+          <canvas id="card" width="900" height="600" aria-label="Предпросмотр открытки">
+            Для предпросмотра нужен браузер с поддержкой Canvas.
+          </canvas>
+        </div>
+
+        <div class="button-row workspace-actions">
+          <button id="clear-card" class="danger" type="button">Очистить</button>
+          <button id="export-card" class="primary" type="button">Экспортировать изображение</button>
+        </div>
+      </section>
+
+      <aside class="panel" aria-labelledby="element-heading">
+        <h2 id="element-heading">Выбранный элемент</h2>
+        <label for="elements">Элементы открытки</label>
+        <select id="elements">
+          <option value="">Не выбран</option>
+        </select>
+
+        <div id="element-tools" hidden>
+          <fieldset id="text-tools" hidden>
+            <legend>Настройки текста</legend>
+            <label for="message">Надпись</label>
+            <textarea id="message" rows="3" maxlength="160"></textarea>
+            <label for="font">Шрифт</label>
+            <select id="font">
+              <option>Arial</option>
+              <option>Georgia</option>
+              <option>Verdana</option>
+              <option>Times New Roman</option>
+            </select>
+            <div class="text-options">
+              <label for="size">Размер
+                <input id="size" type="number" min="16" max="120" step="1">
+              </label>
+              <label for="color">Цвет
+                <input id="color" type="color">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Перемещение</legend>
+            <div class="move-buttons">
+              <button type="button" data-x="-10" data-y="0" aria-label="Влево" title="Влево">←</button>
+              <button type="button" data-x="0" data-y="-10" aria-label="Вверх" title="Вверх">↑</button>
+              <button type="button" data-x="0" data-y="10" aria-label="Вниз" title="Вниз">↓</button>
+              <button type="button" data-x="10" data-y="0" aria-label="Вправо" title="Вправо">→</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Порядок слоёв</legend>
+            <div class="button-row">
+              <button id="layer-up" type="button">Выше</button>
+              <button id="layer-down" type="button">Ниже</button>
+            </div>
+          </fieldset>
+
+          <button id="delete-element" class="danger" type="button">Удалить элемент</button>
+        </div>
+      </aside>
+    </div>
+
+    <p id="status" class="status" role="status"></p>
+
+    <section class="panel" aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Мои открытки</h2>
+      <p id="saved-empty" class="hint">Нет сохранённых открыток.</p>
+      <ul id="saved-list" class="saved-list"></ul>
+    </section>
+  </main>
+</body>
+</html>
